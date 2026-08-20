@@ -1,0 +1,14 @@
+{
+  "name": "change-market-server",
+  "version": "1.0.0",
+  "description": "易换 App 参考后端(Node + Express), 与 App 内 mock 接口一致, 可无缝替换",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

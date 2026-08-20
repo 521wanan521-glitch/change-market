@@ -1,0 +1,83 @@
+{
+  "name": "易换",
+  "appid": "__UNI__CHANGEMARKET",
+  "description": "闲鱼式二手交易平台 - 一套代码支持 Android / iOS / 鸿蒙 HarmonyOS / H5 / 小程序",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "app-plus": {
+    "usingComponents": true,
+    "nvueStyleCompiler": "uni-app",
+    "compilerVersion": 3,
+    "splashscreen": {
+      "alwaysShowBeforeRender": true,
+      "waiting": true,
+      "autoclose": true,
+      "delay": 0
+    },
+    "modules": {
+      "OAuth": {},
+      "Payment": {},
+      "Push": {},
+      "Share": {},
+      "Speech": {},
+      "VideoPlayer": {},
+      "LivePusher": {},
+      "Camera": {},
+      "Map": {},
+      "Messaging": {},
+      "Sqlite": {}
+    },
+    "distribute": {
+      "android": {
+        "minSdkVersion": 21,
+        "targetSdkVersion": 30,
+        "abiFilters": ["armeabi-v7a", "arm64-v8a"],
+        "permissions": [
+          "<uses-permission android:name=\"android.permission.INTERNET\"/>",
+          "<uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\"/>",
+          "<uses-permission android:name=\"android.permission.CAMERA\"/>",
+          "<uses-permission android:name=\"android.permission.READ_EXTERNAL_STORAGE\"/>",
+          "<uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\"/>",
+          "<uses-permission android:name=\"android.permission.RECORD_AUDIO\"/>"
+        ]
+      },
+      "ios": {
+        "dSYMs": false,
+        "privacyDescription": {
+          "NSCameraUsageDescription": "用于拍照发布闲置商品",
+          "NSPhotoLibraryUsageDescription": "用于选择商品图片",
+          "NSMicrophoneUsageDescription": "用于录制商品视频"
+        }
+      },
+      "sdkConfigs": {}
+    }
+  },
+  "harmony": {
+    "distribute": {
+      "targetSdkVersion": 30,
+      "permissions": [
+        "ohos.permission.INTERNET",
+        "ohos.permission.GET_NETWORK_INFO",
+        "ohos.permission.CAMERA",
+        "ohos.permission.READ_MEDIA",
+        "ohos.permission.WRITE_MEDIA"
+      ]
+    }
+  },
+  "quickapp": {},
+  "mp-weixin": {
+    "appid": "",
+    "setting": {
+      "urlCheck": false
+    },
+    "usingComponents": true
+  },
+  "h5": {
+    "title": "易换 - 二手交易",
+    "router": {
+      "mode": "hash"
+    }
+  },
+  "vueVersion": "3"
+}
