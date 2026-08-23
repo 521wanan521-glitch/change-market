@@ -82,7 +82,7 @@
 </template>
 
 <script>
-import { publishGoods } from '@/api/index'
+import { publishGoods, uploadImage } from '@/api/index'
 
 export default {
   data() {
@@ -145,11 +145,17 @@ export default {
 
       uni.showLoading({ title: '发布中...' })
       try {
+        // 先上传图片（mock 模式直接用本地路径）
+        const uploaded = []
+        for (const img of this.images) {
+          const url = await uploadImage(img)
+          uploaded.push(url)
+        }
         await publishGoods({
           title,
           desc: this.form.desc.trim(),
           price,
-          images: this.images,
+          images: uploaded,
           condition: this.form.condition,
           categoryId: this.form.categoryId,
           location: this.form.location

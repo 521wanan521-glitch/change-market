@@ -81,12 +81,14 @@
       </view>
     </view>
 
+    <view class="logout-btn" @click="doLogout">退出登录</view>
+
     <view class="version">易换 v1.0.0 · 多端体验版</view>
   </view>
 </template>
 
 <script>
-import { getCurrentUser, getMyPublishedGoods, getLikedGoodsList, getFootprints } from '@/api/index'
+import { getCurrentUser, getMyPublishedGoods, getLikedGoodsList, getFootprints, logout } from '@/api/index'
 
 export default {
   data() {
@@ -110,14 +112,30 @@ export default {
   },
   methods: {
     async fetchData() {
-      const [user, goods, likes] = await Promise.all([
-        getCurrentUser(),
-        getMyPublishedGoods(),
-        getLikedGoodsList()
-      ])
-      this.user = user || this.user
-      this.myGoods = goods
-      this.myOrders.like = likes.length
+      const cached = uni.getStorageSync('userInfo')
+      if (cached) {
+        this.user = { ...this.user, ...cached }
+      } else {
+        try {
+          const u = await getCurrentUser()
+          if (u) this.user = { ...this.user, ...u }
+        } catch (e) {}
+      }
+      try {
+        const [goods, likes] = await Promise.all([getMyPublishedGoods(), getLikedGoodsList()])
+        this.myGoods = goods || []
+        this.myOrders.like = (likes || []).length
+      } catch (e) {}
+    },
+    async doLogout() {
+      const res = await new Promise((resolve) => {
+        uni.showModal({ title: '退出登录', content: '确定要退出当前账号吗？', success: resolve })
+      })
+      if (res.confirm) {
+        logout()
+        this.user = { nickName: '未登录', avatar: '', isRealName: false, credit: '' }
+        uni.reLaunch({ url: '/pages/login/login' })
+      }
     },
     goMyGoods(type) {
       uni.navigateTo({
@@ -241,6 +259,17 @@ export default {
     .menu-item:last-child {
       border-bottom: none;
     }
+  }
+
+  .logout-btn {
+    margin-top: 24rpx;
+    background: #fff;
+    border-radius: 20rpx;
+    text-align: center;
+    padding: 28rpx 0;
+    color: #ff3b30;
+    font-size: 30rpx;
+    font-weight: 600;
   }
 
   .version {

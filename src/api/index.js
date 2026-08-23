@@ -189,3 +189,54 @@ export function getFootprints() {
   }
   return request({ url: '/api/user/footprints', method: 'GET' })
 }
+
+// ============ 认证 ============
+
+/** 注册（真实后端） */
+export function register(data) {
+  return request({ url: '/api/auth/register', method: 'POST', data }).then((res) => {
+    uni.setStorageSync('token', res.token)
+    uni.setStorageSync('userInfo', res.user)
+    return res
+  })
+}
+
+/** 登录（真实后端） */
+export function login(data) {
+  return request({ url: '/api/auth/login', method: 'POST', data }).then((res) => {
+    uni.setStorageSync('token', res.token)
+    uni.setStorageSync('userInfo', res.user)
+    return res
+  })
+}
+
+/** 退出登录 */
+export function logout() {
+  uni.removeStorageSync('token')
+  uni.removeStorageSync('userInfo')
+}
+
+/** 上传图片（真实后端上传；mock 模式直接用本地路径） */
+export function uploadImage(filePath) {
+  if (isMock()) {
+    return Promise.resolve(filePath)
+  }
+  return new Promise((resolve, reject) => {
+    uni.uploadFile({
+      url: 'http://127.0.0.1:3000/api/upload',
+      filePath,
+      name: 'file',
+      header: { token: uni.getStorageSync('token') || '' },
+      success: (res) => {
+        try {
+          const body = JSON.parse(res.data)
+          if (body.code === 0) resolve(body.data.url)
+          else reject(new Error(body.message || '上传失败'))
+        } catch (e) {
+          reject(new Error('上传失败'))
+        }
+      },
+      fail: reject
+    })
+  })
+}

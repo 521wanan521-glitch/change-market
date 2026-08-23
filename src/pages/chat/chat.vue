@@ -84,29 +84,22 @@ export default {
         // ignore
       }
     },
-    send() {
+    async send() {
       const content = this.draft.trim()
       if (!content) return
-      const msg = {
-        id: Date.now(),
-        fromId: 1,
-        toId: 2,
-        content
-      }
-      this.messages.push(msg)
       this.draft = ''
-      this.scrollToBottom()
-      // 模拟对方稍后回复
-      setTimeout(() => {
-        const reply = {
-          id: Date.now(),
-          fromId: 2,
-          toId: 1,
-          content: '收到, 我们再看看～'
-        }
-        this.messages.push(reply)
+      try {
+        await sendMessage(this.convId, content)
+        await this.fetchMessages()
         this.scrollToBottom()
-      }, 1200)
+        // 延迟拉取对方自动回复
+        setTimeout(async () => {
+          await this.fetchMessages()
+          this.scrollToBottom()
+        }, 1600)
+      } catch (e) {
+        uni.showToast({ title: '发送失败', icon: 'none' })
+      }
     },
     scrollToBottom() {
       const last = this.messages[this.messages.length - 1]

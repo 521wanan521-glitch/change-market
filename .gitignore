@@ -2,6 +2,9 @@
 /node_modules
 /server/node_modules
 
+# 后端运行时数据
+/server/data.json
+
 # uni-app 编译产物
 /unpackage
 /dist
