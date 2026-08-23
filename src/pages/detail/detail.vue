@@ -145,18 +145,19 @@ export default {
     background: #fff;
     padding: 24rpx;
     margin-top: -8rpx;
+    border-radius: 24rpx 24rpx 0 0;
 
     .price-row {
       .rmb {
         font-size: 40rpx;
-        color: #ff4400;
+        color: #ff3b30;
         font-weight: 700;
       }
       .price {
-        font-size: 60rpx;
-        color: #ff4400;
-        font-weight: 700;
-        font-family: 'DIN Alternate', sans-serif;
+        font-size: 64rpx;
+        color: #ff3b30;
+        font-weight: 800;
+        font-family: 'DIN Alternate', 'Helvetica Neue', sans-serif;
       }
       .old-price {
         font-size: 26rpx;
@@ -206,6 +207,8 @@ export default {
     background: #fff;
     padding: 24rpx;
     margin-top: 16rpx;
+    border-radius: 20rpx;
+    box-shadow: 0 2rpx 12rpx rgba(31, 35, 41, 0.04);
 
     .seller-avatar {
       width: 88rpx;
@@ -243,6 +246,8 @@ export default {
     background: #fff;
     padding: 24rpx;
     margin-top: 16rpx;
+    border-radius: 20rpx;
+    box-shadow: 0 2rpx 12rpx rgba(31, 35, 41, 0.04);
 
     .desc-title {
       font-size: 30rpx;
@@ -303,6 +308,8 @@ export default {
       padding: 16rpx 52rpx;
       font-size: 30rpx;
       font-weight: 600;
+      background: linear-gradient(90deg, #ff6a00, #ff8a3d);
+      box-shadow: 0 6rpx 16rpx rgba(255, 106, 0, 0.3);
     }
   }
 }

@@ -18,27 +18,26 @@
           :class="{ active: currentCate === c.id }"
           @click="switchCate(c.id)"
         >
-          <text class="cate-icon">{{ c.icon }}</text>
+          <view class="cate-icon"><text>{{ c.icon }}</text></view>
           <text class="cate-name">{{ c.name }}</text>
         </view>
       </view>
     </scroll-view>
 
-    <!-- 商品列表 -->
+    <!-- 商品双列瀑布流 -->
     <view class="goods-list">
       <view v-for="g in goodsList" :key="g.id" class="goods-item">
         <goods-card :goods="g" />
       </view>
-      <view v-if="!goodsList.length" class="empty">
-        <text class="empty-icon">🛒</text>
-        <text class="empty-text">暂无相关闲置, 去看看别的吧</text>
-      </view>
+    </view>
+    <view v-if="!goodsList.length" class="empty">
+      <text class="empty-icon">🛒</text>
+      <text class="empty-text">暂无相关闲置, 去看看别的吧</text>
     </view>
   </view>
 </template>
 
 <script>
-import { ref } from 'vue'
 import { getGoodsList } from '@/api/index'
 
 export default {
@@ -57,7 +56,6 @@ export default {
       ],
       currentCate: 1,
       goodsList: [],
-      page: 1,
       loading: false
     }
   },
@@ -65,12 +63,8 @@ export default {
     this.fetchGoods()
   },
   onShow() {
-    // 返回本页时刷新(发布新商品后可见)
     this.fetchGoods()
   },
-  // #ifdef APP-PLUS
-  onNavigationBarButtonTap() {},
-  // #endif
   onPullDownRefresh() {
     this.fetchGoods(() => {
       uni.stopPullDownRefresh()
@@ -96,7 +90,6 @@ export default {
       this.fetchGoods()
     },
     loadMore() {
-      // mock 数据量小, 这里模拟分页合并
       if (this.loading) return
       this.fetchGoods()
     },
@@ -112,15 +105,19 @@ export default {
   min-height: 100vh;
 
   .search-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
     padding: 16rpx 24rpx;
-    background: #fff;
+    background: linear-gradient(135deg, #ff6a00, #ff8a3d);
 
     .search-input {
       display: flex;
       align-items: center;
-      background: #f5f5f5;
-      border-radius: 32rpx;
-      padding: 16rpx 28rpx;
+      background: #fff;
+      border-radius: 34rpx;
+      padding: 14rpx 28rpx;
+      box-shadow: 0 4rpx 14rpx rgba(255, 106, 0, 0.18);
 
       .search-icon {
         font-size: 28rpx;
@@ -128,7 +125,7 @@ export default {
       }
       .search-placeholder {
         font-size: 28rpx;
-        color: #999;
+        color: #a8abb2;
       }
     }
   }
@@ -137,25 +134,38 @@ export default {
     background: #fff;
     white-space: nowrap;
     width: 100%;
+    padding-bottom: 8rpx;
 
     .cate-list {
       display: inline-flex;
-      padding: 16rpx 24rpx;
+      padding: 20rpx 20rpx 12rpx;
 
       .cate-item {
         display: flex;
         flex-direction: column;
         align-items: center;
-        margin-right: 44rpx;
+        width: 120rpx;
+        margin-right: 16rpx;
 
         .cate-icon {
-          font-size: 40rpx;
-          margin-bottom: 6rpx;
-          opacity: 0.9;
+          width: 92rpx;
+          height: 92rpx;
+          border-radius: 50%;
+          background: #f5f6f8;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 42rpx;
+          transition: all 0.2s;
         }
         .cate-name {
-          font-size: 24rpx;
-          color: #666;
+          font-size: 22rpx;
+          color: #606266;
+          margin-top: 10rpx;
+        }
+        &.active .cate-icon {
+          background: #fff0e4;
+          box-shadow: inset 0 0 0 2rpx #ff6a00;
         }
         &.active .cate-name {
           color: #ff6a00;
@@ -166,21 +176,30 @@ export default {
   }
 
   .goods-list {
-    padding: 20rpx 24rpx 120rpx;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 20rpx 24rpx 140rpx;
 
-    .empty {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding-top: 120rpx;
-      .empty-icon {
-        font-size: 120rpx;
-      }
-      .empty-text {
-        color: #999;
-        font-size: 28rpx;
-        margin-top: 20rpx;
-      }
+    .goods-item {
+      width: calc(50% - 10rpx);
+      margin-bottom: 20rpx;
+    }
+  }
+
+  .empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 120rpx;
+
+    .empty-icon {
+      font-size: 120rpx;
+    }
+    .empty-text {
+      color: #a8abb2;
+      font-size: 28rpx;
+      margin-top: 20rpx;
     }
   }
 }

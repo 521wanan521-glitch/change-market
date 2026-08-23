@@ -152,7 +152,7 @@ export default {
         line-height: 1.4;
       }
       .g-price {
-        color: #ff4400;
+        color: #ff3b30;
         font-size: 30rpx;
         font-weight: 700;
         margin-top: 4rpx;

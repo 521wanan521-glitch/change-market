@@ -1,18 +1,22 @@
 /**
- * 易换 App 参考后端
+ * 易换 App 后端
  * Node.js + Express
  *
  * 启动:  cd server && npm install && npm start   (默认 http://127.0.0.1:3000)
  *
  * 接口与 App 内 mock 保持一致:
- *   GET  /api/goods/list?categoryId=&keyword=
+ *   GET  /api/goods/list?categoryId=&keyword=&sellerId=
  *   GET  /api/goods/:id
  *   POST /api/goods            (发布)
  *   GET  /api/conversations
  *   GET  /api/messages/:convId
+ *   POST /api/messages         (发送)
  *   GET  /api/user/me
- *   GET  /api/user/goods
- *   GET  /api/user/likes
+ *   GET  /api/user/goods       (我发布的)
+ *   GET  /api/user/likes       (我想要的)
+ *   GET  /api/user/comments    (我收到的评价)
+ *   GET  /api/user/footprints  (浏览足迹)
+ *   GET  /api/health
  *
  * 响应统一: { code: 0, data, message }
  */
@@ -54,9 +58,18 @@ const conversations = [
 ]
 
 const messages = [
-  { id: 1, convId: 1, fromId: 2, content: '你好, 还在吗' },
-  { id: 2, convId: 1, fromId: 2, content: '在的, 可以小刀一下' }
+  { id: 1, convId: 1, fromId: 2, toId: 1, content: '你好, 还在吗', time: '10:00' },
+  { id: 2, convId: 1, fromId: 1, toId: 2, content: '在的, 可以小刀一下', time: '10:02' },
+  { id: 3, convId: 1, fromId: 2, toId: 1, content: '价格可以再优惠一些吗? 我诚心要', time: '10:08' }
 ]
+
+const likedGoods = [1003]
+
+const comments = [
+  { id: 1, user: '数码小玩家', avatar: users[1].avatar, rate: 5, content: '卖家很爽快, 东西和描述一致, 好评!', time: '2天前' }
+]
+
+const footprints = [goods[0], goods[1], goods[2]]
 
 // ========== 工具 ==========
 const ok = (res, data) => res.json({ code: 0, data, message: 'ok' })
@@ -87,7 +100,39 @@ app.post('/api/goods', (req, res) => {
 
 app.get('/api/users', (req, res) => ok(res, users))
 
+// ========== 会话 / 消息 ==========
 app.get('/api/conversations', (req, res) => ok(res, conversations))
+
+app.get('/api/messages/:convId', (req, res) => {
+  const list = messages.filter((m) => m.convId === Number(req.params.convId))
+  ok(res, list)
+})
+
+app.post('/api/messages', (req, res) => {
+  const { convId, content, from = 1, to = 2 } = req.body
+  const msg = {
+    id: Date.now(),
+    convId: Number(convId),
+    fromId: from,
+    toId: to,
+    content,
+    time: '刚刚',
+    type: 'text'
+  }
+  messages.push(msg)
+  ok(res, msg)
+})
+
+// ========== 用户 ==========
+app.get('/api/user/me', (req, res) => ok(res, users[0]))
+
+app.get('/api/user/goods', (req, res) => ok(res, goods.filter((g) => g.sellerId === 1)))
+
+app.get('/api/user/likes', (req, res) => ok(res, goods.filter((g) => likedGoods.includes(g.id))))
+
+app.get('/api/user/comments', (req, res) => ok(res, comments))
+
+app.get('/api/user/footprints', (req, res) => ok(res, footprints))
 
 app.get('/api/health', (req, res) => ok(res, { status: 'up', time: new Date().toISOString() }))
 

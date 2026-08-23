@@ -109,9 +109,18 @@ export default {
   }
 
   .goods-list {
-    padding: 20rpx 24rpx;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 20rpx 24rpx 140rpx;
+
+    .goods-item {
+      width: calc(50% - 10rpx);
+      margin-bottom: 20rpx;
+    }
 
     .empty {
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;

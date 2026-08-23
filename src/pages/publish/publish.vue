@@ -174,9 +174,10 @@ export default {
 
   .card {
     background: #fff;
-    border-radius: 16rpx;
+    border-radius: 20rpx;
     padding: 24rpx;
     margin-bottom: 20rpx;
+    box-shadow: 0 2rpx 12rpx rgba(31, 35, 41, 0.04);
 
     .line {
       height: 1px;
@@ -213,7 +214,7 @@ export default {
       align-items: center;
       .price-input {
         font-size: 36rpx;
-        color: #ff4400;
+        color: #ff3b30;
         font-weight: 700;
       }
     }
@@ -308,6 +309,8 @@ export default {
       font-weight: 600;
       border: none;
       line-height: 92rpx;
+      background: linear-gradient(90deg, #ff6a00, #ff8a3d);
+      box-shadow: 0 8rpx 20rpx rgba(255, 106, 0, 0.28);
       &::after {
         border: none;
       }

@@ -40,8 +40,10 @@
       <view class="result-head">
         <text>共找到 {{ resultList.length }} 件相关闲置</text>
       </view>
-      <view v-for="g in resultList" :key="g.id" class="goods-item">
-        <goods-card :goods="g" />
+      <view class="result-grid">
+        <view v-for="g in resultList" :key="g.id" class="goods-item">
+          <goods-card :goods="g" />
+        </view>
       </view>
       <view v-if="!resultList.length" class="empty">
         <text class="empty-icon">🔍</text>
@@ -164,6 +166,17 @@ export default {
 
   .result {
     margin-top: 10rpx;
+
+    .result-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+
+      .goods-item {
+        width: calc(50% - 10rpx);
+        margin-bottom: 20rpx;
+      }
+    }
 
     .result-head {
       font-size: 24rpx;

@@ -109,9 +109,10 @@ export default {
   .msg-entry-grid {
     display: flex;
     background: #fff;
-    border-radius: 16rpx;
+    border-radius: 20rpx;
     padding: 26rpx 0;
     margin-bottom: 20rpx;
+    box-shadow: 0 2rpx 12rpx rgba(31, 35, 41, 0.04);
 
     .msg-entry {
       flex: 1;
@@ -134,9 +135,10 @@ export default {
     .conv-item {
       display: flex;
       background: #fff;
-      border-radius: 16rpx;
+      border-radius: 20rpx;
       padding: 24rpx;
       margin-bottom: 16rpx;
+      box-shadow: 0 2rpx 12rpx rgba(31, 35, 41, 0.04);
 
       .avatar-wrap {
         position: relative;
@@ -155,7 +157,7 @@ export default {
           right: -12rpx;
           min-width: 34rpx;
           height: 34rpx;
-          background: #ff4400;
+          background: #ff3b30;
           color: #fff;
           border-radius: 20rpx;
           font-size: 22rpx;
